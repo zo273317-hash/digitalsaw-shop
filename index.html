@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="my">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital Saw</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>:root{--bg:#f4f5f7;--card:#fff;--fg:#111827;--mute:#6b7280;--line:#e5e7eb;--box:#eef1f5;--ac:#2450d8;--ac2:#1a3fb0;--radius:10px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:640px;padding:0 16px 110px;background:var(--bg);color:var(--fg);font:15px/1.55 "Padauk","Myanmar Text",system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;padding:14px 0 6px}
+header img{width:40px;height:40px;border-radius:10px;background:#fff;padding:2px;object-fit:contain}
+h1{font-size:19px;margin:0;line-height:1.3}
+h2{font-size:17px;margin:18px 0 8px;line-height:1.4}
+small{color:var(--mute);display:block;line-height:1.45}
+button,input,textarea,select{font:inherit}
+button{background:var(--ac);color:#fff;padding:9px 16px;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;font-weight:700;line-height:1.3;transition:background .15s ease,transform .1s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:active{transform:scale(.98);background:var(--ac2)}
+button.alt{background:#fff;color:var(--fg);border-color:var(--line)}
+button.alt:active{background:var(--box)}
+button:disabled{opacity:.5}
+input,textarea,select{width:100%;padding:11px 12px;margin-bottom:8px;background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:var(--radius);line-height:1.5;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px #2450d81f}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;position:sticky;top:0;background:var(--bg);z-index:4;scrollbar-width:none}
+nav::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;padding:8px 14px;flex:0 0 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips button{white-space:nowrap;padding:7px 13px;flex:0 0 auto}
+.hero{background:#111827;color:#fff;border-radius:14px;padding:20px 18px 16px;margin:4px 0 14px}
+.hero b{display:block;font-size:21px;line-height:1.45}
+.hero p{margin:6px 0 0;color:#cbd5e1;font-size:14px}
+.hero-logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-logos button{width:46px;height:46px;padding:6px;border-radius:10px;background:#fff;color:var(--ac);font-size:20px;font-weight:800;line-height:1;overflow:hidden}
+.hero-logos button img{width:100%;height:100%;object-fit:contain}
+.hero-logos button.gpt{background:#0f766e;color:#fff}
+.hero-logos button.gem{background:#6d5bd0;color:#fff}
+.hero-logos button.cap{background:#1f2937;color:#fff}
+.pay{font-size:13px;color:var(--mute);text-align:center;margin:16px 0 0}
+.group{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.group-head{width:100%;background:#fff;color:var(--fg);border:0;border-radius:0;padding:12px;display:flex;align-items:center;gap:12px;text-align:left}
+.group-head:active{background:#f9fafb;transform:none}
+.group-head-row{display:flex;gap:8px;align-items:center;padding:0 10px 10px;background:#fff}
+.group-head-row .group-head{flex:1;padding:12px 2px 2px}
+.del-product-btn{flex:0 0 auto;align-self:flex-start;margin-top:10px}
+.atoggle-btn{flex:0 0 auto;align-self:flex-start;margin-top:10px;white-space:nowrap}
+.group-head .thumb{width:52px;height:52px;flex:0 0 52px;border-radius:10px;background:var(--box);display:grid;place-items:center;font-weight:800;color:var(--ac);overflow:hidden;font-size:20px}
+.group-head .thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.group-head .thumb.gpt{background:#0f766e;color:#fff}
+.group-head .thumb.gem{background:#6d5bd0;color:#fff}
+.group-head .thumb.cap{background:#1f2937;color:#fff}
+.group-head .meta{flex:1;min-width:0}
+.group-head .meta b{display:block;font-size:16px;line-height:1.35}
+.group-head .chev{color:var(--ac);flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--box);display:grid;place-items:center;transition:transform .2s ease;font-size:16px;font-weight:800}
+.group.open .chev{transform:rotate(180deg)}
+.plans{border-top:1px solid var(--line);padding:6px 12px 12px}
+.plan-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #f1f2f4}
+.plan-row:last-child{border-bottom:0}
+.plan-row .info{flex:1;min-width:0}
+.plan-row .info b{font-weight:600;line-height:1.4;display:block}
+.plan-row .price{color:var(--ac);font-weight:800;white-space:nowrap}
+.qty-ctl{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.qty-ctl button{width:34px;height:34px;padding:0;border-radius:8px;font-size:17px}
+.qty-ctl b{min-width:20px;text-align:center}
+.add-btn{flex:0 0 auto;padding:8px 14px}
+.art{display:none}
+.card{text-align:left;padding:12px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px}
+.row{display:flex;gap:10px;align-items:center;padding:12px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.row>div{flex:1;min-width:0;overflow-wrap:anywhere}
+#bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:6}
+#bar button{width:100%;max-width:608px;display:flex;margin:auto;padding:13px;font-size:16px;border-radius:10px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:5}
+#sheet>div{background:var(--bg);width:100%;max-width:640px;margin:auto auto 0;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.actions{display:flex;gap:8px;margin-top:14px}
+.actions button{flex:1;padding:11px}
+.chat-list{display:flex;flex-direction:column;gap:2px}
+.chat-item{width:100%;background:transparent;color:var(--fg);border:0;border-radius:12px;padding:10px 8px;display:flex;gap:12px;align-items:center;text-align:left;justify-content:flex-start}
+.chat-item:active{background:#fff;transform:none}
+.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;overflow:hidden}
+.chat-item .meta{flex:1;min-width:0}
+.chat-item .meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item .meta small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item time{color:var(--mute);font-size:12px;flex:0 0 auto;align-self:flex-start}
+.chat-head{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);position:sticky;top:48px;background:var(--bg);z-index:3}
+.back-btn{width:38px;height:38px;padding:0;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--fg);font-size:18px;flex:0 0 auto}
+.chat-body{padding:14px 2px 8px;display:flex;flex-direction:column;gap:6px;min-height:40vh}
+.msg{max-width:78%;padding:8px 12px;border-radius:16px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.customer{align-self:flex-start;background:#e9ebef;color:var(--fg);border-bottom-left-radius:4px}
+.msg.admin{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:#e9ebef;color:var(--fg);border-bottom-left-radius:4px}
+.msg time{display:block;font-size:11px;opacity:.75;margin-top:3px;white-space:nowrap}
+.msg-photo{font-weight:700}
+.chat-inputbar{display:flex;gap:8px;align-items:flex-end;padding:10px 0 calc(10px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:var(--bg)}
+.chat-inputbar textarea{flex:1;margin:0;resize:none;border-radius:20px;padding:10px 14px;max-height:110px;line-height:1.45}
+.send-btn{width:42px;height:42px;flex:0 0 42px;padding:0;border-radius:50%;font-size:17px}
+.empty{text-align:center;color:var(--mute);padding:28px 12px}
+
+.sk-hero{height:150px;border-radius:14px;background:linear-gradient(100deg,#e5e7eb 40%,#f3f4f6 50%,#e5e7eb 60%);background-size:200% 100%;animation:shimmer 1.2s infinite;margin-bottom:12px}
+.sk-row{height:38px;border-radius:999px;background:#e9ebef;margin-bottom:10px;animation:shimmer 1.2s infinite;background-size:200% 100%}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sk-card{height:140px;border-radius:14px;background:#e9ebef;animation:shimmer 1.2s infinite;background-size:200% 100%}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;z-index:50;display:none;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#toast.show{display:block}
+#toast.ok{background:#047857}
+#toast.err{background:#b91c1c}
+.spin{width:16px;height:16px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.saving{opacity:.75;pointer-events:none}
+
+
+.hero{position:relative;overflow:hidden;min-height:250px}
+.hero-logos{position:absolute;left:0;right:0;bottom:10px;height:132px;margin:0}
+.hero-logos button{position:absolute;width:60px;height:60px;padding:7px;border-radius:16px;background:#fff;color:var(--ac);font-size:24px;font-weight:800;box-shadow:0 12px 24px rgba(0,16,51,.45);rotate:-12deg;animation:floatY 5s ease-in-out infinite alternate}
+.hero-logos button img{width:100%;height:100%;object-fit:contain}
+.hero-logos button:nth-child(1){left:7%;top:8px}
+.hero-logos button:nth-child(2){left:38%;top:52px;width:82px;height:82px;rotate:9deg;animation-delay:-1.6s}
+.hero-logos button:nth-child(3){right:8%;top:2px;rotate:14deg;animation-delay:-3s}
+.hero-logos button:nth-child(4){left:19%;top:80px;width:48px;height:48px}
+.hero-logos button:nth-child(5){right:21%;top:86px;width:50px;height:50px}
+.hero-logos button:nth-child(n+6){display:none}
+@keyframes floatY{to{translate:0 -10px}}
+
+.hero{display:flex;flex-direction:column}
+.hero-text{position:relative;z-index:2;padding-bottom:118px}
+.hero-logos{position:absolute}
+@media(max-width:480px){
+  .hero{min-height:0;padding:18px 16px 14px}
+  .hero-text{padding-bottom:104px}
+  .hero b{font-size:19px}
+  .hero-logos{height:104px;bottom:8px}
+  .hero-logos button{width:50px;height:50px;border-radius:13px}
+  .hero-logos button:nth-child(2){width:66px;height:66px;top:34px}
+  .hero-logos button:nth-child(3){top:0}
+  .hero-logos button:nth-child(4){top:58px;width:42px;height:42px}
+  .hero-logos button:nth-child(5){top:62px;width:44px;height:44px}
+}
+
+@media(prefers-reduced-motion:reduce){.hero-logos button{animation:none}}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.unread-badge{background:#dc2626;color:#fff;font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;flex:0 0 auto}
+.nav-badge{background:#dc2626;color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:inline-grid;place-items:center;margin-left:4px}
+.step-tag{display:inline-block;background:var(--ac);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.step2-box{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:12px;background:#fcfcfd}
+.prod-done{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:9px 12px;font-weight:700;font-size:14px;margin:8px 0}
+body.alert-flash{animation:alertFlash .5s ease-in-out 6}
+@keyframes alertFlash{50%{background:#fee2e2}}
+
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+.prod-card{background:#fff;color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;width:100%}
+.prod-card:active{background:#f9fafb;transform:scale(.99)}
+.prod-thumb{width:84px;height:84px;border-radius:16px;background:var(--box);display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--ac);overflow:hidden}
+.prod-thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.prod-thumb.gpt{background:#0f766e;color:#fff}
+.prod-thumb.gem{background:#6d5bd0;color:#fff}
+.prod-thumb.cap{background:#1f2937;color:#fff}
+.prod-name{font-weight:800;font-size:16px;line-height:1.35}
+.view-plans{margin-top:6px;background:var(--box);color:var(--ac);font-weight:700;font-size:13px;padding:7px 10px;border-radius:999px;width:100%;line-height:1.4}
+.detail-head{display:flex;align-items:center;gap:12px;padding:10px 0 4px}
+.detail-head .meta{flex:1;min-width:0}
+.detail-head .meta b{font-size:19px;display:block;line-height:1.35}
+.thumb-lg{width:56px;height:56px;flex:0 0 56px;border-radius:12px;background:var(--box);display:grid;place-items:center;font-weight:800;color:var(--ac);overflow:hidden;font-size:22px}
+.thumb-lg img{width:100%;height:100%;object-fit:contain;background:#fff}
+.thumb-lg.gpt{background:#0f766e;color:#fff}
+.thumb-lg.gem{background:#6d5bd0;color:#fff}
+.thumb-lg.cap{background:#1f2937;color:#fff}
+.plan-list{display:flex;flex-direction:column;gap:8px}
+.plan-list .price{color:var(--ac);font-weight:800;white-space:nowrap}
+
+/* Compact hero: text on top (never covered), icons in flow below, shrink-first */
+.hero{min-height:0;display:block}
+.hero-text{padding-bottom:0}
+.hero-logos{position:static;height:auto;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.hero-logos button{position:static;width:var(--sz,52px);height:var(--sz,52px);min-width:var(--sz,52px);padding:6px;border-radius:14px;rotate:0deg;animation:floatY 5s ease-in-out infinite alternate}
+.hero-logos button:nth-child(1),.hero-logos button:nth-child(2),.hero-logos button:nth-child(3),.hero-logos button:nth-child(4),.hero-logos button:nth-child(5),.hero-logos button:nth-child(n+6){position:static;left:auto;right:auto;top:auto;width:var(--sz,52px);height:var(--sz,52px);rotate:0deg;display:grid}
+@media(max-width:480px){.hero-logos button,.hero-logos button:nth-child(2),.hero-logos button:nth-child(4),.hero-logos button:nth-child(5){width:var(--sz,52px);height:var(--sz,52px)}}
+
+.flabel{display:block;font-weight:700;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:6px}
+.hint{color:var(--mute);font-size:13.5px;margin:4px 0 10px;line-height:1.55}
+.hint.warn{color:#b45309;background:#fef3c7;border-radius:8px;padding:8px 10px}
+.hint.ok{color:#047857;background:#d1fae5;border-radius:8px;padding:8px 10px;font-weight:700}
+.pick-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pick-wrap button{padding:8px 13px}
+.bulk-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.bulk-row input{flex:1;min-width:0;margin-bottom:0}
+.bulk-row .row-del{flex:0 0 40px;width:40px;height:44px;padding:0;border-radius:10px}
+.add-row-btn{width:100%;margin-bottom:4px}
+.check-row{display:flex;gap:8px;align-items:center;margin:8px 0 2px;cursor:pointer}
+.check-row input{width:auto;margin:0}
+.group-tools{padding:8px 0 4px}
+.group-tools button{width:100%}
+button.sm{padding:6px 10px;font-size:13px;flex:0 0 auto}
+button.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+
+
+
+/* Hero v2: all icons in an even grid */
+.hero{background:radial-gradient(120% 90% at 100% 0%,#2450d8 0%,#17255c 45%,#111827 100%);padding:22px 18px 18px}
+.hero .hero-logos{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:18px}
+.hero .hero-logos button{width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:1;padding:13%;border-radius:28%;box-shadow:0 6px 14px rgba(0,8,30,.4);animation:wave 4s ease-in-out infinite}
+.hero .hero-logos button:nth-child(3n+2){animation-delay:-1.3s}
+.hero .hero-logos button:nth-child(3n){animation-delay:-2.6s}
+.hero .hero-logos button:active{transform:scale(.9);animation:none}
+.hero .hero-logos button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+@media(min-width:640px){.hero .hero-logos{grid-template-columns:repeat(13,minmax(0,1fr))}}
+@keyframes wave{50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.hero .hero-logos button{animation:none}}
+.inq .plan-list .price,.inq .add-btn,.inq .pay{display:none}
+.inq-box{display:grid;gap:8px;margin-top:14px}
+.inq-box p{margin:0;font-size:14px;color:var(--mute);line-height:1.7}
+.inq-box button{width:100%;padding:13px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;border:0}
+.inq-box button[data-inq="tg"]{background:#1c7fbd}
+.inq-box button[data-inq="vb"]{background:#6b5bd2}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:2}
+.sum div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+</head>
+
+<body>
+  <header style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><img
+      src="data:image/png;base64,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"
+      alt="Digital Saw logo" style="width:44px;height:44px">
+    <h1 id="shop" style="margin:0">Digital Saw</h1>
+  </header>
+  <small id="demo" hidden>Demo mode: ဒီ browser ထဲမှာပဲ သိမ်းပါတယ်</small>
+  <button class="alt" id="lang" style="float:right">ENG</button>
+  <nav id="nav"></nav>
+  <main id="main"><div class="sk-hero"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-grid"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div><p class="pay">ဆိုင်ဖွင့်နေသည်...</p></main>
+  <div id="sheet" hidden></div>
+  <div id="bar" hidden><button id="buy"></button></div>
+  <div id="toast" role="status"></div>
+  <script>
+    const API = 'https://script.google.com/macros/s/AKfycbwAgrqv9Zej-HLu9NKTcT80W5f1uvKJ9hCeViWjzJFPTkFivtsY7QfpfefqIZpUoPJYzw/exec';
+    const DEMO = API.startsWith('PASTE');
+    const real = window.Telegram?.WebApp;
+    const tg = !DEMO && real ? real : {initData: '', close() { }, showAlert: m => alert(m), showConfirm: (m, f) => f(confirm(m))};
+    real?.ready(); real?.expand();
+
+    // စမ်းသပ်ရန် data
+    let mock = {
+      isAdmin: true, shop: 'Digital Saw', payment: '', orders: [], products: [
+        {id: 'P1', name: 'ChatGPT', desc: 'Plan A - 1 လ', price: 18000, cat: 'AI Tools', image: '', active: true},
+        {id: 'P2', name: 'ChatGPT', desc: 'Plan B - 1 လ', price: 60000, cat: 'AI Tools', image: '', active: true},
+        {id: 'P3', name: 'Gemini', desc: 'Plan A - 1 လ', price: 20000, cat: 'AI Tools', image: '', active: true},
+        {id: 'P4', name: 'Gemini', desc: 'Plan B - 3 လ', price: 50000, cat: 'AI Tools', image: '', active: true},
+        {id: 'P5', name: 'CapCut', desc: 'Pro - 1 လ', price: 15000, cat: 'Editing', image: '', active: true},
+        {id: 'P6', name: 'CapCut', desc: 'Pro - 12 လ', price: 120000, cat: 'Editing', image: '', active: true}]
+    };
+    const accounts = mock.payment;
+    try {mock = JSON.parse(localStorage.getItem('demo2')) || mock;} catch (e) { }
+    if (mock.payment.includes('09xxxxxxxxx')) mock.payment = accounts;
+    function fake(action, d) {
+      if (action === 'saveProduct') {
+        const p = {...d.product, id: d.product.id || 'P' + Date.now(), price: Number(d.product.price)};
+        if (!p.name || !(p.price > 0)) throw new Error('နာမည်နဲ့ ဈေးနှုန်း ဖြည့်ပါ');
+        const i = mock.products.findIndex(x => x.id === p.id);
+        i < 0 ? mock.products.push(p) : mock.products[i] = p;
+      }
+      if (action === 'deleteProduct') mock.products = mock.products.filter(p => p.id !== d.id);
+      if (action === 'saveSettings') {mock.shop = d.shop; mock.payment = d.payment;}
+      if (action === 'setStatus') mock.orders.find(o => o.id === d.id).status = d.ok ? 'အတည်ပြုပြီး' : 'ပယ်ဖျက်';
+      if (action === 'setPoster') mock.poster = true;
+      if (action === 'saveCat') {
+        let list = allCats();
+        list = d.old ? list.map(c => c === d.old ? d.name : c) : [...list, d.name];
+        mock.cats = [...new Set(list.filter(Boolean))].join('\n');
+        mock.products.forEach(p => {if (d.old && p.cat === d.old) p.cat = d.name;});
+      }
+      if (action === 'order') {
+        let total = 0;
+        const items = d.items.map(i => {const p = mock.products.find(x => x.id === i.id); total += p.price * i.qty; return p.name + ' (' + p.desc + ') x' + i.qty;}).join(', ');
+        mock.orders.unshift({id: 'O' + Date.now(), name: 'စမ်းသပ်သူ', items, total, status: 'ငွေစောင့်'});
+        alert('Demo: order တင်ပြီးပါပြီ။ "အော်ဒါ" tab မှာ ကြည့်ပါ။');
+      }
+      try {localStorage.setItem('demo2', JSON.stringify(mock));} catch (e) { }
+      return structuredClone(mock);
+    }
+    const $ = id => document.getElementById(id);
+    let lang = 'my';
+    try {lang = localStorage.getItem('lang') || 'my';} catch (e) { }
+    const T = (my, en) => lang === 'en' ? en : my;
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    let D, tab = 'shop', cart = {}, edit = {}, cat = '', open = '', pick = '', busy = false, chatId = '', chatMessages = [], expanded = '', adminOpen = '', pollTimer = null, lastPoll = 0, alertAudioCtx = null;
+
+    try {const pd = JSON.parse(localStorage.getItem('prodDraft')); if (pd && pd.name) edit = pd;} catch (e) {}
+    async function call(action, data = {}) {
+      if (DEMO) return fake(action, data);
+      const r = await fetch(API, {method: 'POST', body: JSON.stringify({action, initData: tg.initData, ...data})});
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      return j.data;
+    }
+    const CACHE_KEY = 'shopCacheV1';
+    const saveCache = () => { try { if (D) localStorage.setItem(CACHE_KEY, JSON.stringify({d: D, t: Date.now()})); } catch(e){} };
+    const loadCache = () => { try { const c = JSON.parse(localStorage.getItem(CACHE_KEY)); return c && c.d ? c : null; } catch(e){ return null; } };
+    async function load() {
+      const cached = loadCache();
+      if (cached && cached.d && cached.d.products) { D = cached.d; render(); notifyBadge(); }
+      D = await call('load');
+      saveCache();
+      render(); notifyBadge();
+      if (typeof startPoll === 'function') startPoll();
+      if (D.isAdmin) { lazyAdmin(); }
+    }
+    let adminLazyDone = false;
+    async function lazyAdmin() {
+      if (adminLazyDone) return; adminLazyDone = true;
+      try {
+        const [orders, chats] = await Promise.all([call('loadOrders'), call('loadChats')]);
+        if (Array.isArray(orders)) D.orders = orders;
+        if (Array.isArray(chats)) { D.chats = chats; if (typeof saveCache === 'function') saveCache(); }
+        saveCache(); notifyBadge();
+        if (tab === 'orders' || tab === 'chats') render();
+      } catch(e){}
+    }
+    async function run(fn) {
+      if (busy) return;
+      busy = true;
+      try {await fn();} catch (e) { toast('⚠️ ' + e.message, 'err'); }
+      busy = false;
+    }
+
+    const art = (name, image) => {
+      const k = /gpt/i.test(name) ? 'gpt' : /gemini/i.test(name) ? 'gem' : /capcut/i.test(name) ? 'cap' : '';
+      return `<div class="art ${k}">${esc(name)}${image ? `<img src="${esc(image)}" alt="${esc(name)}">` : ''}</div>`;
+    };
+    const allCats = () => [...new Set([...String(D.cats || '').split('\n'), ...D.products.map(p => p.cat)].filter(Boolean))];
+
+    const avatarHTML = (c, size) => {
+      const name = (c && (c.name || c.chatId)) || '?';
+      const photo = c && c.photoUrl;
+      const st = size ? ` style="width:${size}px;height:${size}px;flex-basis:${size}px;font-size:${Math.round(size*0.38)}px"` : '';
+      return `<span class="avatar"${st}>${photo ? `<img src="${esc(photo)}" alt="" onerror="this.remove()">` : esc(String(name)[0])}</span>`;
+    };
+    const beepAlert = () => {
+      try {
+        alertAudioCtx = alertAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = alertAudioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+        [0, 0.22, 0.44].forEach(off => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 880;
+          g.gain.setValueAtTime(0.0001, ctx.currentTime + off);
+          g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + off + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + off + 0.18);
+          o.connect(g).connect(ctx.destination);
+          o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.2);
+        });
+      } catch (e) {}
+      document.body.classList.remove('alert-flash'); void document.body.offsetWidth; document.body.classList.add('alert-flash');
+      setTimeout(()=>document.body.classList.remove('alert-flash'), 3200);
+    };
+    const unreadTotal = () => D && D.isAdmin ? (D.chats||[]).reduce((a,c)=>a+(Number(c.unread)||0),0) : 0;
+    const notifyBadge = () => { const n = unreadTotal(); try { if (n>0) tg.setBadgeCount && tg.setBadgeCount(n); } catch(e){} };
+
+    let toastTimer = null;
+    const toast = (msg, kind) => {
+      const t = $('toast'); if (!t) return;
+      t.textContent = msg;
+      t.className = 'show' + (kind ? ' ' + kind : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ t.className=''; }, 2600);
+    };
+    const setSaving = (btn, on, label) => {
+      if (!btn) return;
+      if (on) { btn.dataset.old = btn.innerHTML; btn.classList.add('saving'); btn.innerHTML = '<span class="spin"></span>' + (label || 'သိမ်းနေသည်...'); btn.disabled = true; }
+      else { btn.classList.remove('saving'); if (btn.dataset.old) btn.innerHTML = btn.dataset.old; btn.disabled = false; }
+    };
+    const refreshBg = async () => { try { D = await call('load'); saveCache(); render(); notifyBadge(); } catch(e){} };
+
+    const refreshUntilGone = async (check, tries) => {
+      for (let i = 0; i < (tries || 4); i++) {
+        try {
+          const fresh = await call('load');
+          D = fresh; saveCache(); render(); notifyBadge();
+          if (check(D)) return true;
+        } catch(e) {}
+        await new Promise(r => setTimeout(r, 700));
+      }
+      return false;
+    };
+    function drawSheet(){$('sheet').hidden=true;}
+    const order = () => run(async () => {
+      const items = Object.entries(cart).map(([id, qty]) => ({id, qty: 1}));
+      cart = {}; open = ''; render();
+      try { await call('order', {lang, items}); }
+      catch(e) { toast('⚠️ ' + e.message, 'err'); return; }
+      tg.close(); if (DEMO) await load();
+    });
+
+        // ===== Admin ဆက်သွယ်ရန် (ဒီနှစ်ခုမှာ ဖြည့်ပါ) =====
+    const ADMIN_TG = 'livecodemyanmar';
+    const ADMIN_VIBER = '959978477891';
+    const INQ = !!(ADMIN_TG || ADMIN_VIBER);
+    function inquiryView(m, name) {
+      const box = document.createElement('div');
+      box.className = 'inq-box';
+      const icons = {tg: '<i class="fa-brands fa-telegram fa-lg" aria-hidden="true"></i>', vb: '<i class="fa-brands fa-viber fa-lg" aria-hidden="true"></i>'};
+      const btn = (k, label) => `<button data-inq="${k}">${icons[k]}<span>${label}</span></button>`;
+      box.innerHTML = `<p>${T('ဈေးနှုန်းက နာရီပိုင်းအတွင်း ပြောင်းနိုင်လို့ အတိအကျကို Admin ထံ မေးပါ။', 'Prices can change within hours. Ask our admin for the current price.')}</p>`
+        + (ADMIN_TG ? btn('tg', T('Telegram မှာ စုံစမ်းမယ်', 'Ask on Telegram')) : '')
+        + (ADMIN_VIBER ? btn('vb', T('Viber မှာ စုံစမ်းမယ်', 'Ask on Viber')) : '');
+      box.dataset.name = name;
+      const sum = (D.summaries || {})[name] || [];
+      if (sum.length) {
+        const d = document.createElement('div');
+        d.className = 'sum';
+        const h = document.createElement('b');
+        h.textContent = T('ခန့်မှန်းဈေး (၁ လ)', 'Estimated monthly price');
+        d.appendChild(h);
+        sum.forEach(x => {
+          const r = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span');
+          a.textContent = x.plan; b.textContent = `≈ ${Number(x.price).toLocaleString()} Ks`;
+          r.append(a, b); d.appendChild(r);
+        });
+        box.prepend(d);
+      }
+      if (!m.querySelector('.plan-list .row')) m.querySelector('h2')?.remove();
+      m.appendChild(box);
+    }
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-inq]'); if (!b) return;
+      const name = b.parentElement.dataset.name;
+      const text = encodeURIComponent(T(`${name} Package Plan လေး သိချင်ပါတယ်။`, `I'd like to know the ${name} package plans.`));
+      const isTg = b.dataset.inq === 'tg';
+      const url = isTg ? `https://t.me/${ADMIN_TG}?text=${text}` : `https://viber.me/${ADMIN_VIBER}?draft=${text}`;
+      const app = window.Telegram && Telegram.WebApp;
+      if (app && app.initData) isTg ? app.openTelegramLink(url) : app.openLink(url);
+      else window.open(url, '_blank');
+    });
+
+    function render() {
+      Object.keys(cart).forEach(k=>{ if(!cart[k]) delete cart[k]; else if(cart[k]>1) cart[k]=1; });
+      if (D && !D.isAdmin && tab !== 'shop') tab = 'shop';
+      $('shop').textContent = D.shop;
+      $('nav').innerHTML = D.isAdmin ? [['shop', 'ဆိုင်'], ['products', 'ပစ္စည်း'], ['orders', 'အော်ဒါ'], ['chats', 'စာပြန်ရန်'], ['settings', 'ဆက်တင်']]
+        .map(([k, t]) => `<button class="${k === tab ? '' : 'alt'}" data-tab="${k}">${t}${k==='chats' && unreadTotal()>0 ? `<span class="nav-badge">${unreadTotal()}</span>` : ''}</button>`).join('') : '';
+      const m = $('main');
+      if (tab === 'shop') {
+        const allOn = D.products.filter(p => p.active === true);
+        const on = allOn.filter(p => String(p.desc||'').trim());
+        const shellNames = [...new Set(allOn.filter(p=>!String(p.desc||'').trim()).map(p=>p.name))];
+        const cats = allCats();
+        if (!cats.includes(cat)) cat = '';
+        const list = on.filter(p => !cat || p.cat === cat);
+        const names = [...new Set([...list.map(p => p.name), ...shellNames.filter(n=>list.some(p=>p.name===n)||!on.some(p=>p.name===n))])];
+        const fmt = n => Number(n).toLocaleString();
+        const thumbHTML = (n, g, cls) => {
+          const img = (g.find(p => p.image) || allOn.find(p => p.name===n && p.image))?.image;
+          const k = /gpt|chatgpt/i.test(n)?'gpt':/gemini/i.test(n)?'gem':/capcut/i.test(n)?'cap':'';
+          return `<span class="${cls} ${img?'':k}">${img?`<img src="${esc(img)}" alt="">`:esc(String(n)[0])}</span>`;
+        };
+        if (open && !allOn.some(p => p.name === open)) open = '';
+        if (open) {
+          const g = on.filter(p => p.name === open && String(p.desc||'').trim()).sort((a,b)=>Number(a.price)-Number(b.price));
+          m.innerHTML = `<div class="detail-head"><button class="back-btn" data-back-shop="1" aria-label="back">←</button>${thumbHTML(open, g, 'thumb-lg')}<div class="meta"><b>${esc(open)}</b><small>${g.length} plan</small></div></div>
+          <h2 style="margin-top:4px">${T('Package Plan ရွေးပါ','Choose a package plan')}</h2>
+          <div class="plan-list">${g.map(p=>{const q=cart[p.id]||0;return `<div class="row" style="margin:0"><div><b>${esc(p.desc||p.name)}</b></div><span class="price">${fmt(p.price)} Ks</span>${q?`<button class="alt add-btn" data-removecart="${p.id}">✓ ${T('ခြင်းထဲရှိ · ဖယ်ရန်','In cart · Remove')}</button>`:`<button class="add-btn" data-add="${p.id}">${T('ထည့်မယ်','Add')}</button>`}</div>`}).join('') || `<p class="empty">${T('Plan မရှိသေးပါ။','No plans yet.')}</p>`}</div>
+          <p class="pay">${T('KBZPay, WavePay စတဲ့ နည်းလမ်းများနဲ့ ငွေပေးချေနိုင်ပါတယ်', 'Pay with KBZPay, WavePay and more')}</p>`;
+          if (INQ) inquiryView(m, open);
+        } else {
+        m.innerHTML = `<div class="hero"><div class="hero-text"><b>${T('သင့်အတွက် Digital ဝန်ဆောင်မှုများ', 'Digital services made for you')}</b><p>${T('Product ကိုနှိပ်ပြီး Package Plan တွေကြည့်ပါ', 'Tap a product to view its package plans')}</p></div><div class="hero-logos">${[...new Map(allOn.map(p => [p.name, allOn.find(x => x.name === p.name && x.image)?.image])).entries()].map(([n, img], hi, harr) =>
+          `<button class="${img ? '' : (art(n).match(/art (\w*)/)[1])}" data-open-card="${esc(n)}" style="--sz:${harr.length<=3?62:harr.length<=5?54:harr.length<=8?46:harr.length<=12?40:34}px" aria-label="${esc(n)}">${img ? `<img src="${esc(img)}" alt="">` : esc(String(n)[0])}</button>`).join('')}</div></div>
+      <div class="chips">${['', ...cats].map(c => `<button class="${c === cat ? '' : 'alt'}" data-cat="${esc(c)}">${esc(c || T('အားလုံး', 'All'))}</button>`).join('')}</div>
+      <div class="prod-grid">${names.map(n => {
+            const g = list.filter(p => p.name === n && String(p.desc||'').trim());
+            const shell = allOn.find(p=>p.name===n && !String(p.desc||'').trim());
+            return `<button class="prod-card" data-open-card="${esc(n)}">${thumbHTML(n, g, 'prod-thumb')}<span class="prod-name">${esc(n)}</span><small>${g.length} plan</small><span class="view-plans">${T('Package Plan ကြည့်ရန်','View plans')} →</span></button>`}).join('') || `<p class="empty">${T('ပစ္စည်း မရှိသေးပါ။','No products yet.')}</p>`}</div>
+      ${Object.keys(cart).length ? `<h2>${T('ဈေးခြင်း','Your cart')}</h2>` + on.filter(p => cart[p.id]).map(p => `<div class="row"><div>${esc(p.name)}<small>${esc(p.desc)}</small></div><span class="price">${fmt(p.price)} Ks</span><button class="alt sm danger" data-removecart="${p.id}" aria-label="remove">✕</button></div>`).join('') : ''}
+      <p class="pay">${T('KBZPay, WavePay စတဲ့ နည်းလမ်းများနဲ့ ငွေပေးချေနိုင်ပါတယ်', 'Pay with KBZPay, WavePay and more')}</p>`;
+        }
+      }
+      if (tab === 'products') {
+        const names = [...new Set(D.products.map(p => p.name).filter(Boolean))];
+        if (adminOpen && !names.includes(adminOpen)) adminOpen = '';
+        if (!Array.isArray(edit.rows) || !edit.rows.length) edit.rows = [{desc:'', price:''}];
+        const single = !!edit.id;
+        const step1Done = !!edit._created || (edit.name && names.includes(edit.name));
+        const curPlans = edit.name ? D.products.filter(p => p.name === edit.name && String(p.desc||'').trim()) : [];
+        m.innerHTML = single ? `<h2>Plan ပြင်မယ်</h2>
+      <p class="hint">ဒီ plan တစ်ခုတည်းရဲ့ နာမည်နဲ့ ဈေးနှုန်းကိုပဲ ပြင်မှာပါ။</p>
+      <div class="form-card">
+        <label class="flabel">Product နာမည် *</label>
+        <input id="f_name" value="${esc(edit.name)}">
+        <label class="flabel">Plan နာမည် *</label>
+        <input id="f_desc" placeholder="ဥပမာ Plus - 1 လ" value="${esc(edit.desc)}">
+        <label class="flabel">ဈေးနှုန်း (Ks) *</label>
+        <input id="f_price" inputmode="numeric" placeholder="ဥပမာ 18000" value="${esc(edit.price)}">
+        <label class="flabel">အမျိုးအစား (Category)</label>
+        <input id="f_cat" list="cat_list" value="${esc(edit.cat)}" autocomplete="off">
+        <datalist id="cat_list">${allCats().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+        <label class="flabel">Product ပုံ</label>
+        <input id="f_image" placeholder="ပုံ link (သို့) အောက်မှာ ပုံရွေးပါ" value="${esc(edit.image)}">
+        <input type="file" id="f_file" accept="image/*">
+        <label class="check-row"><input type="checkbox" id="f_active" ${edit.active === false ? '' : 'checked'}> <span>ဆိုင်မှာ ပြမယ် (Customer ဝယ်လို့ရမယ်)</span></label>
+        <div class="actions"><button class="alt" data-cancel-edit="1">မပြင်တော့ပါ</button><button data-save="1">ပြောင်းလဲမှု သိမ်းမယ်</button></div>
+      </div>` : `<h2>Product / Package Plan စီမံရန်</h2>
+      ${names.length ? `<div class="pick-wrap">${names.map(n => `<button class="${edit.name===n?'':'alt'}" data-pick-product="${esc(n)}">${esc(n)}</button>`).join('')}<button class="alt" data-new-product="1">+ Product အသစ်</button></div>` : ''}
+      <div class="form-card">
+        <p style="margin:0 0 2px"><span class="step-tag">STEP 1 — Product အရင် Create လုပ်ပါ</span></p>
+        <p class="hint" style="margin-top:2px">ဒီနေရာမှာ Product နာမည်၊ Category နဲ့ ပုံကိုပဲ အရင် Create လုပ်ပါ။ Package Plan တွေကို Step 2 မှာ နောက်မှ သီးသန့် ထည့်ပါ။</p>
+        <label class="flabel">Product နာမည် *</label>
+        <input id="f_name" list="prod_names" placeholder="ဥပမာ ChatGPT" value="${esc(edit.name)}" autocomplete="off">
+        <datalist id="prod_names">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+        <label class="flabel">အမျိုးအစား (Category)</label>
+        <input id="f_cat" list="cat_list" placeholder="ဥပမာ AI Product" value="${esc(edit.cat)}" autocomplete="off">
+        <datalist id="cat_list">${allCats().map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
+        <label class="flabel">Product ပုံ</label>
+        <input id="f_image" placeholder="ပုံ link (သို့) အောက်မှာ ပုံရွေးပါ" value="${esc(edit.image)}">
+        <input type="file" id="f_file" accept="image/*">
+        <label class="check-row"><input type="checkbox" id="f_active" ${edit.active === false ? '' : 'checked'}> <span>ဆိုင်မှာ ပြမယ်</span></label>
+        ${edit.srcName && edit.srcName !== edit.name ? `<p class="hint warn">မှတ်ချက်: “${esc(edit.srcName)}” ရဲ့ ရှိပြီးသား plan တွေကိုပါ နာမည်/category/ပုံ ပြောင်းပေးပါမယ်။</p>` : ''}
+        ${edit._created ? `<div class="prod-done">✓ “${esc(edit.name)}” Product Create ပြီးပါပြီ။</div>` : ''}
+        <div class="actions" style="margin-top:10px"><button data-create-product="1">${edit._created ? 'Product အချက်အလက် Update လုပ်မယ်' : '✓ Product Create လုပ်မယ်'}</button></div>
+      </div>
+      <div class="form-card">
+        <p style="margin:0 0 2px"><span class="step-tag">STEP 2 — Package Plan ထည့်ပါ</span></p>
+        ${step1Done ? `<p class="hint" style="margin-top:2px">“${esc(edit.name)}” အတွက် Customer ဝယ်လို့ရမယ့် Package Plan တွေကို ဒီမှာ ထည့်ပါ။ နာမည်ကို ပြန်ရိုက်စရာ မလိုပါဘူး။</p>
+        ${curPlans.length ? `<label class="flabel">ရှိပြီးသား Plan များ</label>${curPlans.sort((a,b)=>Number(a.price)-Number(b.price)).map(p=>`<div class="plan-row"><div class="info"><b>${esc(p.desc)}</b><small>${Number(p.price).toLocaleString()} Ks${p.active===true?'':' · ဖျောက်ထား'}</small></div><button class="alt sm" data-edit="${p.id}">ပြင်</button><button class="alt sm" data-copy="${p.id}">မိတ္တူ</button><button class="alt sm danger" data-del="${p.id}">ဖျက်</button></div>`).join('')}` : `<p class="hint">ဒီ Product အတွက် Plan မရှိသေးပါ။ အောက်မှာ ပထမဆုံး Plan ထည့်ပါ။</p>`}
+        <label class="flabel">Package Plan အသစ် ထည့်ရန်</label>
+        ${edit.rows.map((r,i) => `<div class="bulk-row"><input class="plan-desc" placeholder="Plan နာမည် (ဥပမာ Plus - 1 လ)" value="${esc(r.desc)}"><input class="plan-price" inputmode="numeric" placeholder="ဈေးနှုန်း (Ks)" value="${esc(r.price)}"><button type="button" class="alt row-del" data-del-row="${i}" aria-label="ဖျက်ရန်">✕</button></div>`).join('')}
+        <button type="button" class="alt add-row-btn" data-add-row="1">+ Plan တစ်ခု ထပ်ထည့်မယ်</button>
+        <div class="actions"><button class="alt" data-new-product="1">ရှင်းမယ်</button><button data-save-plans="1">Plan အားလုံး သိမ်းမယ်</button></div>
+        ${edit._done ? `<p class="hint ok">✓ သိမ်းပြီးပါပြီ။ နောက် plan ဆက်ထည့်လို့ရပါတယ်။</p>` : ''}` : `<p class="hint" style="margin:0">အရင် Step 1 မှာ Product နာမည် / Category / ပုံကို Create လုပ်ပါ။ ပြီးမှ ဒီနေရာမှာ Package Plan တွေကို လိုက်ထည့်လို့ရပါမယ်။</p>`}
+      </div>
+      <h2>ရှိပြီးသား Product များ</h2>
+      ${names.map(n => {
+        const all = D.products.filter(p=>p.name===n);
+        const g = all.filter(p=>String(p.desc||'').trim()).sort((a,b)=>Number(a.price)-Number(b.price));
+        const isOpen = adminOpen === n;
+        const first = all[0] || {};
+        return `<section class="group ${isOpen?'open':''}">
+          <div class="group-head-row"><button class="group-head" data-atoggle="${esc(n)}" aria-expanded="${isOpen}"><span class="meta"><b>${esc(n)}</b><small>${esc(first.cat||'')} · ${g.length} plan</small></span><span class="chev" aria-hidden="true">▾</span></button><button class="alt sm danger del-product-btn" data-del-product="${esc(n)}" aria-label="product ဖျက်ရန်">🗑 Product ဖျက်ရန်</button><button class="alt sm atoggle-btn" data-atoggle="${esc(n)}" aria-label="${esc(n)} အသေးစိတ် ဖွင့်/ပိတ်">${isOpen?'▲ ပိတ်':'▾ ပြင်/ထည့်မယ်'}</button></div>
+          ${isOpen?`<div class="plans">
+            <div class="group-tools" style="display:flex;gap:8px"><button class="alt" data-edit-product="${esc(n)}" style="flex:1">Product ပြင်မယ် (Step 1)</button><button data-pick-product="${esc(n)}" style="flex:1">+ Plan ထည့်မယ် (Step 2)</button></div>
+            ${g.map(p=>`<div class="plan-row"><div class="info"><b>${esc(p.desc)}</b><small>${Number(p.price).toLocaleString()} Ks${p.active===true?'':' · ဖျောက်ထား'}</small></div><button class="alt sm" data-edit="${p.id}">ပြင်</button><button class="alt sm" data-copy="${p.id}">မိတ္တူ</button><button class="alt sm danger" data-del="${p.id}">ဖျက်</button></div>`).join('') || '<p class="hint">Plan မရှိသေးပါ။ “+ Plan ထည့်မယ်” ကိုနှိပ်ပြီး Step 2 မှာ ထည့်ပါ။ Customer ဆီမှာ မပေါ်သေးပါ။</p>'}
+          </div>`:''}
+        </section>`}).join('') || '<p class="empty">Product မရှိသေးပါ။ Step 1 မှာ အသစ် Create လုပ်ပါ။</p>'}`;
+      }
+      if (tab === 'orders') {
+        m.innerHTML = (D.orders||[]).map(o => `<div class="row"><div><b>${esc(o.name)}</b> ${esc(o.total)} Ks
+      <small>${esc(o.items)}</small><small>${esc(o.id)}, ${esc(o.status)}</small></div>
+      ${['ငွေစောင့်', 'စစ်ဆေးရန်'].includes(o.status) ? `<button data-ok="${o.id}">✓</button><button class="alt" data-no="${o.id}">✕</button>` : ''}</div>`).join('') || 'အော်ဒါ မရှိသေးပါ။';
+      }
+      if (tab === 'chats') {
+        const chats = D.chats || [];
+        if (!chatId) {
+          const list = chats.map(c => {
+            const sub = [c.username ? '@'+c.username : '', c.lastText || ''].filter(Boolean).join(' · ');
+            return `<button class="chat-item" data-chat="${esc(c.chatId)}">${avatarHTML(c)}<span class="meta"><b>${esc(c.name || c.chatId)}</b><small>${esc(sub)}</small></span>${Number(c.unread)>0 ? `<span class="unread-badge">${Number(c.unread)>99?'99+':Number(c.unread)}</span>` : ''}<time>${c.date?new Date(c.date).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}</time></button>`;
+          }).join('') || '<p class="empty">Chat မရှိသေးပါ။<br>Customer က Bot ကို စာပို့ပြီးမှ ဒီမှာ ပေါ်ပါမယ်။</p>';
+          m.innerHTML = `<h2>${T('Customer Chat','Customer chat')}</h2><div class="chat-list">${list}</div>`;
+        } else {
+          const me = chats.find(c=>String(c.chatId)===String(chatId));
+          const messages = chatMessages.map(x => {
+            const who = x.sender==='admin'?'admin':x.sender==='bot'?'bot':'customer';
+            const body = x.type==='photo' ? `<span class="msg-photo">📷 Payment screenshot</span>` : esc(x.text||'');
+            return `<div class="msg ${who}">${body}<time>${new Date(x.date).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</time></div>`;
+          }).join('') || '<p class="empty">မက်ဆေ့ချ် မရှိသေးပါ။</p>';
+          const sub = me && me.username ? '@'+me.username : T('စာပြန်နေသည်','Active now');
+          m.innerHTML = `<div class="chat-head"><button class="back-btn" data-chat-back="1" aria-label="back">←</button>${avatarHTML(me||{chatId}, 38)}<div><b>${esc(me?.name||chatId)}</b><small>${esc(sub)}</small></div></div>
+          <div class="chat-body" id="chat_body">${messages}</div>
+          <div class="chat-inputbar"><textarea id="chat_input" rows="1" placeholder="${T('စာပြန်ပါ...','Type a message...')}"></textarea><button class="send-btn" data-send-chat="1" aria-label="send">➤</button></div>`;
+          setTimeout(()=>{const b=$('chat_body'); if(b) b.scrollIntoView({block:'end'}); const i=$('chat_input'); if(i) i.focus({preventScroll:true});},30);
+        }
+      }
+      if (tab === 'settings') {
+        m.innerHTML = `<input id="s_shop" value="${esc(D.shop)}" placeholder="ဆိုင်နာမည်">
+      <textarea id="s_pay" rows="4" placeholder="တစ်ကြောင်းကို အကောင့်တစ်ခု: KBZPay - 09xxxxxxxxx - နာမည်">${esc(D.payment)}</textarea>
+      <button data-set="1">သိမ်းမယ်</button><h2>Payment ပုံ</h2><small>${D.poster ? '✅ ပုံ သိမ်းထားပါတယ်' : 'ပုံ မထည့်ရသေးပါ'}</small><input type="file" id="s_poster" accept="image/*"><h2>အမျိုးအစား (Tag)</h2>` +
+          allCats().map((c, i) => `<div class="row"><div><input id="c_${i}" value="${esc(c)}" style="margin:0"></div><button data-csave="${i}">ပြင်</button><button class="alt" data-cdel="${i}">ဖျက်</button></div>`).join('') +
+          `<input id="c_new" placeholder="Tag အသစ်"><button data-cadd="1">ထည့်မယ်</button>`;
+      }
+      $('lang').textContent = T('ENG', 'မြန်မာ');
+      drawSheet();
+      const total = D.products.reduce((s, p) => s + p.price * (cart[p.id] || 0), 0);
+      document.body.classList.toggle('inq', INQ && tab === 'shop');
+      $('bar').hidden = INQ || tab !== 'shop' || !total;
+      $('buy').textContent = `${T('Order တင်မယ်', 'Place order')} (${total.toLocaleString()} Ks)`;
+    }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || !D) return;
+      const d = b.dataset;
+      if (!D.isAdmin && (d.edit || d.del || d.save || d.savePlans || d.createProduct || d.pickProduct || d.editProduct || d.newProduct || d.addRow || d.delRow !== undefined || d.atoggle !== undefined || d.copy || d.cancelEdit || d.ok || d.no || d.csave || d.cdel || d.cadd || d.set || d.chat || d.sendChat || d.chatBack || d.delProduct || d.toggle !== undefined)) return;
+      if (d.cat !== undefined) {cat = d.cat; expanded=''; open=''; render();}
+      if (d.toggle !== undefined) {expanded = expanded===d.toggle?'':d.toggle; render();}
+      if (d.openCard) {open = d.openCard; render(); scrollTo(0,0);}
+      if (d.backShop) {open = ''; render(); scrollTo(0,0);}
+      if (d.chatBack) {chatId=''; chatMessages=[]; render();}
+      if (d.open) {open = d.open; pick = ''; render();}
+      if (d.close) {open = ''; render();}
+      if (d.pick) {pick = d.pick; render();}
+      if (d.cart) {cart[pick] = Math.min((cart[pick] || 0) + 1, 99); open = ''; render();}
+      if (d.now) {cart = {[pick]: 1}; order();}
+      if (b.id === 'lang') {lang = T('en', 'my'); try {localStorage.setItem('lang', lang);} catch (e) { } render();}
+      if (d.tab) {tab = d.tab; if(tab!=='chats'){chatId='';chatMessages=[];} if(tab!=='shop'){open='';} render(); if ((tab==='orders'||tab==='chats') && typeof lazyAdmin === 'function') lazyAdmin();}
+      if (d.chat) run(async () => {
+        chatId = d.chat;
+        const row = (D.chats||[]).find(c=>String(c.chatId)===String(chatId)); if (row) row.unread = 0;
+        chatMessages = await call('getChat', {chatId});
+        render();
+        call('markRead', {chatId}).then(()=>{ if (D) { D.chats = (D.chats||[]); notifyBadge(); } }).catch(()=>{});
+      });
+      if (d.sendChat) run(async () => {
+        const el = $('chat_input') || $('chat_reply');
+        const text = el ? el.value.trim() : '';
+        if (!text) return;
+        const temp = {sender:'admin', text, date:new Date().toISOString(), type:'text', _temp:true};
+        chatMessages = [...chatMessages, temp];
+        if (el) { el.value=''; el.style.height='auto'; }
+        render();
+        try {
+          await call('sendMessage', {chatId, text});
+          const fresh = await call('getChat', {chatId});
+          chatMessages = fresh;
+          render();
+        } catch (e) {
+          chatMessages = chatMessages.filter(m=>m!==temp);
+          render();
+          throw e;
+        }
+      });
+      if (d.add) {cart[d.add] = 1; render();}
+      if (d.removecart) {delete cart[d.removecart]; render();}
+      if (d.sub) {delete cart[d.sub]; render();}
+
+      const keepDraft = (extra={}) => { edit = {name: $('f_name')?.value.trim()||'', cat: $('f_cat')?.value||'', image: $('f_image')?.value||'', active: $('f_active') ? $('f_active').checked : true, rows: [{desc:'',price:''}], ...extra}; try {localStorage.setItem('prodDraft', JSON.stringify(edit));} catch(e){} };
+
+      if (d.createProduct) run(async () => {
+        const name = $('f_name').value.trim(); if (!name) throw new Error('Product နာမည် ဖြည့်ပါ');
+        const cat = $('f_cat').value.trim(), image = $('f_image').value.trim(), active = $('f_active').checked;
+        const srcName = edit.srcName || '';
+        if (srcName && srcName !== name) { for (const old of D.products.filter(x=>x.name===srcName)) await call('saveProduct', {product:{...old, name, cat, image}}); }
+        else if (!D.products.some(x=>x.name===name)) { await call('createProduct', {name, cat, image, active}); }
+        edit = {name, cat, image, active, rows:[{desc:'',price:''}], _created:true, _done:true};
+        try{localStorage.setItem('prodDraft', JSON.stringify(edit));}catch(e){}
+        adminOpen = name;
+        if (!D.products.some(x=>x.name===name)) D.products.push({id:'tmp'+Date.now(), name, desc:'', price:0, cat, image, active});
+        else D.products.filter(x=>x.name===name).forEach(x=>{ x.cat=cat; x.image=image; });
+        render(); toast('✓ Product Create ပြီးပါပြီ', 'ok');
+        refreshBg();
+        setTimeout(()=>document.querySelector('.plan-desc')?.focus(),30);
+      });
+      if (d.pickProduct) { const pr = D.products.find(x=>x.name===d.pickProduct); if (pr) {edit = {name: pr.name, cat: pr.cat||'', image: pr.image||'', active: pr.active!==false, rows:[{desc:'',price:''}]}; try{localStorage.setItem('prodDraft', JSON.stringify(edit));}catch(e){} render(); setTimeout(()=>$('f_desc')||document.querySelector('.plan-desc')?.focus(),30);} }
+      if (d.editProduct) { const pr = D.products.find(x=>x.name===d.editProduct); if (pr) {edit = {name: pr.name, cat: pr.cat||'', image: pr.image||'', active: pr.active!==false, srcName: pr.name, rows:[{desc:'',price:''}]}; render(); scrollTo(0,0);} }
+      if (d.newProduct) { edit = {rows:[{desc:'',price:''}]}; try{localStorage.removeItem('prodDraft');}catch(e){} render(); }
+      if (d.addRow) { const ds=[...document.querySelectorAll('.plan-desc')].map(e=>e.value); const ps=[...document.querySelectorAll('.plan-price')].map(e=>e.value); edit.rows = ds.map((v,i)=>({desc:v,price:ps[i]||''})); edit.rows.push({desc:'',price:''}); render(); const all=document.querySelectorAll('.plan-desc'); all[all.length-1]?.focus(); }
+      if (d.delRow !== undefined) { const ds=[...document.querySelectorAll('.plan-desc')].map(e=>e.value); const ps=[...document.querySelectorAll('.plan-price')].map(e=>e.value); edit.rows = ds.map((v,i)=>({desc:v,price:ps[i]||''})).filter((_,i)=>i!=Number(d.delRow)); if(!edit.rows.length) edit.rows=[{desc:'',price:''}]; render(); }
+      if (d.atoggle !== undefined) { adminOpen = adminOpen===d.atoggle?'':d.atoggle; render(); }
+      if (d.copy) { const pr = D.products.find(x=>x.id===d.copy); if (pr) {edit = {name: pr.name, cat: pr.cat||'', image: pr.image||'', active: pr.active!==false, rows:[{desc:pr.desc,price:String(pr.price)}]}; render(); scrollTo(0,0);} }
+      if (d.cancelEdit) { const nm = edit.name||''; keepDraft(); if(!nm){edit={rows:[{desc:'',price:''}]};} render(); }
+      if (d.savePlans) run(async () => {
+        const name = $('f_name').value.trim(); if (!name) throw new Error('Product နာမည် ဖြည့်ပါ');
+        const rows = [...document.querySelectorAll('.plan-desc')].map((el,i)=>({desc: el.value.trim(), price: document.querySelectorAll('.plan-price')[i].value.trim()})).filter(r=>r.desc||r.price);
+        if (!rows.length) throw new Error('Plan တစ်ခု အနည်းဆုံး ထည့်ပါ');
+        if (rows.some(r=>!r.desc||!(Number(r.price)>0))) throw new Error('Plan နာမည်နဲ့ ဈေးနှုန်း အပြည့်ဖြည့်ပါ');
+        const dup = rows.map(r=>r.desc.toLowerCase()); if (new Set(dup).size!==dup.length) throw new Error('Plan နာမည် ထပ်နေတာ ရှိပါတယ်');
+        const cat = $('f_cat').value.trim(), image = $('f_image').value.trim(), active = $('f_active').checked;
+        const srcName = edit.srcName;
+        if (srcName && srcName!==name) for (const old of D.products.filter(x=>x.name===srcName)) await call('saveProduct', {product:{...old, name, cat, image}});
+        await call('bulkSave', {name, plans: rows.map(r=>({desc:r.desc, price:r.price})), cat, image, active, renameFrom: edit.srcName||''});
+        edit = {name, cat, image, active, rows:[{desc:'',price:''}], _done:true};
+        try{localStorage.setItem('prodDraft', JSON.stringify(edit));}catch(e){}
+        adminOpen = name;
+        rows.forEach(r=>{ if (!D.products.some(x=>x.name===name && x.desc===r.desc)) D.products.push({id:'tmp'+Date.now()+Math.random(), name, desc:r.desc, price:Number(r.price), cat, image, active}); });
+        render(); toast('✓ Plan သိမ်းပြီးပါပြီ', 'ok');
+        refreshBg();
+        setTimeout(()=>document.querySelector('.plan-desc')?.focus(),30);
+      });
+      if (d.edit) {edit = {...D.products.find(p => p.id === d.edit)}; render(); scrollTo(0, 0);}
+      if (d.new) {edit = {}; render();}
+      if (d.save) run(async () => {
+        const v = k => $('f_' + k).value.trim();
+        await call('saveProduct', {product: {id: edit.id, name: v('name'), price: v('price'), desc: v('desc'), cat: v('cat'), image: v('image'), active: $('f_active').checked}});
+        edit = {name: v('name'), cat: v('cat'), image: v('image'), active: $('f_active').checked, rows:[{desc:'',price:''}], _done:true};
+        try{localStorage.setItem('prodDraft', JSON.stringify(edit));}catch(e){}
+        adminOpen = v('name');
+        const _sp = D.products.find(x=>x.id===edit.id);
+        render(); toast('✓ သိမ်းပြီးပါပြီ', 'ok');
+        refreshBg();
+      });
+      if (d.delProduct) tg.showConfirm(`“${d.delProduct}” Product တစ်ခုလုံးကို (သူ့အောက်က Plan အားလုံးပါအပါ) ဖျက်မှာ သေချာလား?`, y => y && run(async () => {
+        const backup = D.products.filter(x=>x.name===d.delProduct);
+        const name = d.delProduct;
+        D.products = D.products.filter(x=>x.name!==name);
+        backup.forEach(x=>delete cart[x.id]);
+        if (edit.name===name) { edit={rows:[{desc:'',price:''}]}; try{localStorage.removeItem('prodDraft');}catch(e){} }
+        if (adminOpen===name) adminOpen='';
+        saveCache();
+        render(); toast('🗑 ဖျက်နေသည်...', '');
+        try {
+          const res = await call('deleteProductGroup', {name});
+          const ok = await refreshUntilGone(dd => !dd.products.some(x=>x.name===name), 4);
+          if (!ok) { toast('⚠️ GS ဖျက်တာ မသေချာသေးပါ — ခဏစောင့်ပြီး ပြန် Refresh လုပ်ပါ', 'err'); }
+          else toast('✓ ဖျက်ပြီးပါပြီ', 'ok');
+        }
+        catch(e) { D.products = [...D.products, ...backup]; saveCache(); render(); throw e; }
+      }));
+      if (d.del) tg.showConfirm('ဒီ Plan ကို ဖျက်မှာ သေချာလား?', y => y && run(async () => {
+        const backup = D.products.find(x=>x.id===d.del);
+        const pid = d.del;
+        D.products = D.products.filter(x=>x.id!==pid);
+        delete cart[pid];
+        if (edit.id===pid) edit={rows:[{desc:'',price:''}]};
+        saveCache();
+        render(); toast('🗑 ဖျက်နေသည်...', '');
+        try {
+          await call('deleteProduct', {id: pid});
+          const ok = await refreshUntilGone(dd => !dd.products.some(x=>x.id===pid), 4);
+          if (!ok) toast('⚠️ GS ဖျက်တာ မသေချာသေးပါ — ခဏစောင့်ပြီး ပြန် Refresh လုပ်ပါ', 'err');
+          else toast('✓ ဖျက်ပြီးပါပြီ', 'ok');
+        }
+        catch(e) { if (backup) D.products.push(backup); saveCache(); render(); throw e; }
+      }));
+      if (d.ok || d.no) tg.showConfirm(d.ok ? 'ငွေဝင်တာ စစ်ပြီးပြီလား? အတည်ပြုမလား?' : 'ပယ်ဖျက်မလား?', y => y && run(async () => {
+        await call('setStatus', {id: d.ok || d.no, ok: !!d.ok}); toast('✓ ပြီးပါပြီ','ok'); refreshBg();
+      }));
+      const saveCat = (old, name) => run(async () => {await call('saveCat', {old, name}); toast('✓ သိမ်းပြီးပါပြီ','ok'); refreshBg();});
+      if (d.csave) {const v = $('c_' + d.csave).value.trim(); if (v) saveCat(allCats()[d.csave], v);}
+      if (d.cdel) tg.showConfirm('ဒီ Tag ကို ဖျက်မလား? Product တွေ မပျက်ပါဘူး။', y => y && saveCat(allCats()[d.cdel], ''));
+      if (d.cadd && $('c_new').value.trim()) saveCat('', $('c_new').value.trim());
+      if (d.set) run(async () => {
+        await call('saveSettings', {shop: $('s_shop').value, payment: $('s_pay').value});
+        toast('✓ သိမ်းပြီးပါပြီ','ok'); refreshBg();
+      });
+      if (b.id === 'buy') order();
+    });
+
+    // ရွေးလိုက်တဲ့ပုံကို Sheet cell ထဲ ဆံ့အောင် ချုံ့
+    document.addEventListener('change', e => {
+      if (e.target.id !== 'f_file' || !e.target.files[0]) return;
+      run(async () => {
+        const img = await createImageBitmap(e.target.files[0]), c = document.createElement('canvas');
+        const k = Math.min(1, 240 / Math.max(img.width, img.height));
+        c.width = img.width * k; c.height = img.height * k;
+        const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        $('f_image').value = c.toDataURL('image/jpeg', 0.7);
+      });
+    });
+
+    $('demo').hidden = !DEMO;
+    document.addEventListener('change', e => {
+      if (e.target.id !== 's_poster' || !e.target.files[0]) return;
+      run(async () => {
+        const img = await createImageBitmap(e.target.files[0]), c = document.createElement('canvas');
+        const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        c.width = img.width * k; c.height = img.height * k;
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        await call('setPoster', {data: c.toDataURL('image/jpeg', 0.85).split(',')[1]});
+        await load();
+        tg.showAlert(DEMO ? 'Demo: တကယ်မသိမ်းသေးပါ။ တပ်ဆင်ပြီးမှ ပြန်တင်ပါ။' : 'Payment ပုံ သိမ်းပြီးပါပြီ');
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.target && e.target.id === 'chat_input' && e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const b = document.querySelector('[data-send-chat]'); if (b) b.click();
+      }
+    });
+    document.addEventListener('input', e => {
+      if (e.target && e.target.id === 'chat_input') { e.target.style.height='auto'; e.target.style.height=Math.min(e.target.scrollHeight,110)+'px'; }
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target && e.target.id === 'f_name' && D) {
+        const pr = D.products.find(x => x.name === e.target.value.trim());
+        if (pr) { const c=$('f_cat'), im=$('f_image'); if (c && pr.cat) c.value = pr.cat; if (im && pr.image) im.value = pr.image; }
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.target && e.target.classList && e.target.classList.contains('plan-price') && e.key === 'Enter') {
+        e.preventDefault();
+        const b = document.querySelector('[data-add-row]'); if (b) b.click();
+      }
+    });
+
+    function startPoll() {
+      if (pollTimer) return;
+      pollTimer = setInterval(async () => {
+        if (!D || !D.isAdmin || document.hidden) return;
+        const now = Date.now(); if (now - lastPoll < 4000) return; lastPoll = now;
+        try {
+          const before = unreadTotal();
+          const chats = await call('loadChats');
+          const chatsChanged = JSON.stringify(chats) !== JSON.stringify(D.chats);
+          if (Array.isArray(chats)) { D.chats = chats; if (typeof saveCache === 'function') saveCache(); }
+          const after = unreadTotal();
+          if (after > before) beepAlert();
+          notifyBadge();
+          const typing = document.activeElement && document.activeElement.id === 'chat_input' && document.activeElement.value;
+          if (tab === 'chats' && !chatId) { if (chatsChanged) render(); }
+          else if (tab === 'chats' && chatId && !typing) {
+            const fresh = await call('getChat', {chatId});
+            if (JSON.stringify(fresh) !== JSON.stringify(chatMessages)) { chatMessages = fresh; render(); }
+            else if (chatsChanged) render();
+          } else if (tab !== 'chats' && chatsChanged) {
+            const navEl = $('nav');
+            if (navEl) render();
+          }
+        } catch (e) {}
+      }, 5000);
+    }
+    load().catch(e => $('main').textContent = 'ဖွင့်မရပါ: ' + e.message);
+  </script>
+</body>
+
+</html>
